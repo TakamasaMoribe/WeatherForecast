@@ -11,19 +11,10 @@ struct ContentView: View {
     var body: some View {
         
         HStack {
-
             DayForecast(day: "Mon", isRainy: false,high:70,low:50)
             DayForecast(day: "Tue", isRainy: true,high:60,low:40)
-            
-//            VStack {
-//                Text("Tue")
-//                Image(systemName: "cloud.rain.fill")
-//                    .foregroundStyle(Color.blue)
-//                Text("High:60")
-//                Text("Low:40")
-//            }
-//            .padding()
         }
+        
     }
 }
 
@@ -48,13 +39,20 @@ struct DayForecast: View {
             return Color.red
         }
     }
+    
     var body: some View {
         VStack {
             Text(day)
+                .font(Font.largeTitle.bold())
             Image(systemName: iconName)
                 .foregroundStyle(iconColor)
+                .font(.system(size: 100))
+                .padding(5)
             Text("High:\(high)º")
+                .fontWeight(Font.Weight.bold)
             Text("Low:\(low)º")
+                .fontWeight(Font.Weight.regular)
+                .foregroundStyle(Color.secondary)
         }
         .padding()
     }
